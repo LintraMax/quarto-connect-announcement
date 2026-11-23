@@ -14,8 +14,37 @@ API hosted on [GitHub Pages](https://lintramax.github.io/quarto-connect-announce
 - `dialogBody {string || null}` - Body of the dialog [3], supports multilines `\n`.
 - `startOn {string}` - Announcement only appears after this date, format `yyyy-MM-dd HH:mm:ss` (UTC)
 - `endOn {string}` - Announcement dissapear after this date, format `yyyy-MM-dd HH:mm:ss` (UTC)
+- `minVersionCodeToDisableAnnouncement {string}` - The banner shows only on app versions **below** this version code, e.g. `"2611002"` for v2026.11.002. **Required:** if it is missing, the banner never shows.
+- `minVersionCodeToEnableMasterSyncReminder {string || null}` - Asks users to run a master sync once they are on this version code or newer, until they have master synced on it. Leave it out for no reminder.
 
-** Strings are UTF-8 encoded.
+** Strings are UTF-8 encoded. The banner has no translations: it is shown as written.
+
+### When does the banner show?
+
+All of these must be true:
+
+1. `dialogTitle` and `dialogBody` are both filled in.
+2. The current time is between `startOn` and `endOn`.
+3. The app's version code is **below** `minVersionCodeToDisableAnnouncement`.
+
+So the banner suits messages for users who have **not** updated yet, such as "please update to v2026.11.002". Users already on that version or newer do not see it, so it disappears once they update. When a newer version comes out, raise the number (e.g. to `"2611003"`) to cover everyone older.
+
+To show a message to every version (e.g. planned maintenance), set the number above the newest released version code.
+
+```json
+{
+  "bannerText": "Please update to v2026.11.002 (fixes a crash).",
+  "dialogTitle": "Update available",
+  "dialogBody": "v2026.11.002 fixes a crash. Please update the app.",
+  "startOn": "2026-11-02 00:00:00",
+  "endOn": "2026-11-16 00:00:00",
+  "minVersionCodeToDisableAnnouncement": "2611002"
+}
+```
+
+There is only one banner at a time: a new message replaces the current one, so combine them if you need both.
+
+**Banner or announcement list?** The banner is for users on **older** versions ("please update"). The [announcement list](#announcement-list-announcement_list_v1json) is for users who **have** a version ("what's new"): its entries show only on their own version and newer.
 
 ![](docs/res/announcement_sample.png)
 
