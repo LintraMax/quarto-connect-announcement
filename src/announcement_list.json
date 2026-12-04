@@ -1,6 +1,26 @@
 {
   "announcements": [
     {
+      "id": "v2611022_whats_new",
+      "versionCode": 2611022,
+      "variants": [
+        "debug",
+        "qa",
+        "prelive",
+        "release"
+      ],
+      "title": {
+        "en": "What's new in v2026.11.022",
+        "ms": "Apa yang baharu dalam v2026.11.022",
+        "in": "Apa yang baru di v2026.11.022"
+      },
+      "body": {
+        "en": "• Indonesia: Muster Call now shows gangs whose workers were all removed or deactivated.",
+        "ms": "• Indonesia: Kehadiran kini memaparkan geng yang semua pekerjanya telah dikeluarkan atau dinyahaktifkan.",
+        "in": "• Indonesia: Kehadiran kini menampilkan geng yang semua karyawannya telah dihapus atau dinonaktifkan."
+      }
+    },
+    {
       "id": "v202611_whats_new",
       "versionCode": 2611021,
       "variants": [
