@@ -1,6 +1,26 @@
 {
   "announcements": [
     {
+      "id": "v2611024_whats_new",
+      "versionCode": 2611024,
+      "variants": [
+        "debug",
+        "qa",
+        "prelive",
+        "release"
+      ],
+      "title": {
+        "en": "What's new in v2026.11.024",
+        "ms": "Apa yang baharu dalam v2026.11.024",
+        "in": "Apa yang baru di v2026.11.024"
+      },
+      "body": {
+        "en": "• Harvesting: printing again after a failed print on a cloned record no longer creates a duplicate record.\n• Bunch Count Chit: improved printing on EPPOS RPP02 printers, where the date under the QR code was sometimes missing.",
+        "ms": "• Penuaian: mencetak semula selepas cetakan gagal pada rekod yang diklon tidak lagi menghasilkan rekod pendua.\n• Chit FFB: cetakan ditambah baik pada pencetak EPPOS RPP02, yang kadangkala tidak mencetak tarikh di bawah kod QR.",
+        "in": "• Panen: mencetak ulang setelah cetakan gagal pada catatan yang dikloning tidak lagi membuat catatan ganda.\n• Chit FFB: pencetakan ditingkatkan pada printer EPPOS RPP02, yang terkadang tidak mencetak tanggal di bawah kode QR."
+      }
+    },
+    {
       "id": "v2611022_whats_new",
       "versionCode": 2611022,
       "variants": [
